@@ -1,0 +1,13 @@
+{
+	"folders": [
+		{
+			"path": "../../f1_backend"
+		},
+		{
+			"path": ".."
+		}
+	],
+	"settings": {
+		"liveServer.settings.multiRootWorkspaceName": "F1_Racing"
+	}
+}

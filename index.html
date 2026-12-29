@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Formula 1 Racing Hub</title>
+ <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+
+</head>
+<script src="js/script.js"></script>
+<body>
+
+<div id="driverModal" class="modal">
+  <div class="modal-content">
+    <p><strong>Country:</strong>
+  <img id="modalFlag" class="flag">
+  <span id="modalCountry"></span>
+</p>
+
+    <span class="close-btn" onclick="closeModal()">×</span>
+    <h2 id="modalName"></h2>
+    <p><strong>Car:</strong> <span id="modalTeam"></span></p>
+    <p><strong>Date of Birth:</strong> <span id="modalDob"></span></p>
+    <p><strong>Age:</strong> <span id="modalAge"></span></p>
+    <p><strong>Total Races:</strong> <span id="modalRaces"></span></p>
+    <p><strong>Faste st Lap:</strong> <span id="modalFastest"></span></p>
+    <p><strong>Championships:</strong> <span id="modalTitles"></span></p>
+  </div>
+</div>
+
+
+<!-- HEADER -->
+<header>
+  <img src="images/apple.jpg" class="header-logo" alt="F1 Header">
+  <h1>Formula 1 Racing Hub</h1>
+  <p>The world of speed, strategy, and champions</p>
+</header>
+</section>
+<!-- SCROLL TRACK -->
+
+<section class="track">
+
+  <img 
+    src="images/f1-car.png" 
+    id="f1Car" 
+    alt="F1 Car"
+  >
+
+  <div class="track-line"></div>
+
+</section>
+
+
+<h2>About This Project</h2>
+<p>
+This website is designed to explore the technical and analytical
+aspects of Formula 1 racing using modern web technologies.
+</p>
+</section>
+
+
+<!-- RACES SECTION -->
+<section>
+  <h2>Races & Tracks</h2>
+
+  <div class="races-container">
+
+    <!-- Monaco -->
+    <div class="race-wrapper">
+      <div class="race-card" onclick="toggleTrack('monaco')">
+        <img src="streets/street1.png" alt="Circuit de Monaco">
+        <h3>Monaco Grand Prix</h3>
+      </div>
+      <div class="track-bio" id="monaco">
+        Circuit de Monaco (Monaco): A legendary street circuit famous for its tight,
+        technical nature, glamour, and difficulty, offering very little room for error,
+        making it one of the most prestigious races.
+      </div>
+    </div>
+
+    <!-- Italy -->
+    <div class="race-wrapper">
+      <div class="race-card" onclick="toggleTrack('monza')">
+        <img src="streets/street2.png" alt="Autodromo Nazionale Monza">
+        <h3>Italian Grand Prix</h3>
+      </div>
+      <div class="track-bio" id="monza">
+        Autodromo Nazionale Monza (Italy): Known as the "Temple of Speed," this historic
+        circuit features long straights and fast chicanes, demanding extreme bravery
+        and precision.
+      </div>
+    </div>
+
+    <!-- Belgium -->
+    <div class="race-wrapper">
+      <div class="race-card" onclick="toggleTrack('spa')">
+        <img src="streets/street3.png" alt="Circuit de Spa-Francorchamps">
+        <h3>Belgian Grand Prix</h3>
+      </div>
+      <div class="track-bio" id="spa">
+        Circuit de Spa-Francorchamps (Belgium): A breathtakingly fast and challenging
+        track set in the Ardennes forest, famous for Eau Rouge/Raidillon.
+      </div>
+    </div>
+
+    <!-- UK -->
+    <div class="race-wrapper">
+      <div class="race-card" onclick="toggleTrack('silverstone')">
+        <img src="streets/street4.png" alt="Silverstone Circuit">
+        <h3>British Grand Prix</h3>
+      </div>
+      <div class="track-bio" id="silverstone">
+        Silverstone Circuit (UK): The birthplace of Formula 1, blending classic corners
+        with modern sections, delivering fast and flowing racing.
+      </div>
+    </div>
+
+    <!-- Australia -->
+    <div class="race-wrapper">
+      <div class="race-card" onclick="toggleTrack('australia')">
+        <img src="streets/street5.png" alt="Albert Park Grand Prix Circuit">
+        <h3>Australian Grand Prix</h3>
+      </div>
+      <div class="track-bio" id="australia">
+        Albert Park Grand Prix Circuit (Australia): A scenic temporary street circuit
+        in Melbourne, known for tricky corners and exciting season openers.
+      </div>
+    </div>
+
+  </div>
+</section>
+
+
+
+<!-- DRIVERS SECTION -->
+<section>
+  <h2>F1 Drivers</h2>
+<div class="drivers-container">
+
+  <!-- DRIVER 1 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('bearman')">
+    <div class="driver-img">
+      <img src="images/driver1.jpg" alt="Oliver Bearman">
+    </div>
+    <h3>Oliver Bearman</h3>
+    <p>Ferrari</p>
+  </div>
+  <div class="driver-bio" id="bearman">
+    <p><img src="flags/uk.png" class="flag"> United Kingdom</p>
+    <p><strong>DOB:</strong> 8 May 2005</p>
+    <p><strong>Total Races:</strong> 5</p>
+  </div>
+</div>
+
+<!-- DRIVER 2 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('hamilton')">
+    <div class="driver-img">
+      <img src="images/driver2.jpg" alt="Lewis Hamilton">
+    </div>
+    <h3>Lewis Hamilton</h3>
+    <p>Mercedes</p>
+  </div>
+  <div class="driver-bio" id="hamilton">
+    <p><img src="flags/uk.png" class="flag"> United Kingdom</p>
+    <p><strong>DOB:</strong> 7 January 1985</p>
+    <p><strong>Total Races:</strong> 332</p>
+  </div>
+</div>
+
+<!-- DRIVER 3 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('verstappen')">
+    <div class="driver-img">
+      <img src="images/driver3.jpg" alt="Max Verstappen">
+    </div>
+    <h3>Max Verstappen</h3>
+    <p>Red Bull</p>
+  </div>
+  <div class="driver-bio" id="verstappen">
+    <p><img src="flags/netherlands.png" class="flag"> Netherlands</p>
+    <p><strong>DOB:</strong> 30 September 1997</p>
+    <p><strong>Total Races:</strong> 185</p>
+  </div>
+</div>
+
+<!-- DRIVER 4 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('russell')">
+    <div class="driver-img">
+      <img src="images/driver4.jpg" alt="George Russell">
+    </div>
+    <h3>George Russell</h3>
+    <p>Mercedes</p>
+  </div>
+  <div class="driver-bio" id="russell">
+    <p><img src="flags/uk.png" class="flag"> United Kingdom</p>
+    <p><strong>DOB:</strong> 15 February 1998</p>
+    <p><strong>Total Races:</strong> 120</p>
+  </div>
+</div>
+
+<!-- DRIVER 5 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('leclerc')">
+    <div class="driver-img"> 
+      <img src="images/driver5.jpg" alt="Charles Leclerc">
+    </div>
+    <h3>Charles Leclerc</h3>
+    <p>Ferrari</p>
+  </div>
+  <div class="driver-bio" id="leclerc">
+    <p><img src="flags/monaco.png" class="flag"> Monaco</p>
+    <p><strong>DOB:</strong> 16 October 1997</p>
+    <p><strong>Total Races:</strong> 130</p>
+  </div>
+</div>
+
+<!-- DRIVER 6 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('antonelli')">
+    <div class="driver-img">
+      <img src="images/driver6.jpg" alt="Andrea Kimi Antonelli">
+    </div>
+    <h3>Andrea Kimi Antonelli</h3>
+    <p>Mercedes</p>
+  </div>
+  <div class="driver-bio" id="antonelli">
+    <p><img src="flags/italy.png" class="flag"> Italy</p>
+    <p><strong>DOB:</strong> 25 August 2006</p>
+    <p><strong>Total Races:</strong> 0</p>
+  </div>
+</div>
+
+<!-- DRIVER 7 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('alonso')">
+    <div class="driver-img">
+      <img src="images/driver7.jpg" alt="Fernando Alonso">
+    </div>
+    <h3>Fernando Alonso</h3>
+    <p>McLaren</p>
+  </div>
+  <div class="driver-bio" id="alonso">
+    <p><img src="flags/spain.png" class="flag"> Spain</p>
+    <p><strong>DOB:</strong> 29 July 1981</p>
+    <p><strong>Total Races:</strong> 380</p>
+  </div>
+</div>
+
+<!-- DRIVER 8 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('norris')">
+    <div class="driver-img">
+      <img src="images/driver8.jpg" alt="Lando Norris">
+    </div>
+    <h3>Lando Norris</h3>
+    <p>McLaren</p>
+  </div>
+  <div class="driver-bio" id="norris">
+    <p><img src="flags/uk.png" class="flag"> United Kingdom</p>
+    <p><strong>DOB:</strong> 13 November 1999</p>
+    <p><strong>Total Races:</strong> 120</p>
+  </div>
+</div>
+
+<!-- DRIVER 9 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('hulkenberg')">
+    <div class="driver-img">
+      <img src="images/driver9.jpg" alt="Nico Hulkenberg">
+    </div>
+    <h3>Nico Hülkenberg</h3>
+    <p>Audi</p>
+  </div>
+  <div class="driver-bio" id="hulkenberg">
+    <p><img src="flags/germany.png" class="flag"> Germany</p>
+    <p><strong>DOB:</strong> 19 August 1987</p>
+    <p><strong>Total Races:</strong> 210</p>
+  </div>
+</div>
+
+<!-- DRIVER 10 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('stroll')">
+    <div class="driver-img">
+      <img src="images/driver10.jpg" alt="Lance Stroll">
+    </div>
+    <h3>Lance Stroll</h3>
+    <p>Aston Martin</p>
+  </div>
+  <div class="driver-bio" id="stroll">
+    <p><img src="flags/canada.png" class="flag"> Canada</p>
+    <p><strong>DOB:</strong> 29 October 1998</p>
+    <p><strong>Total Races:</strong> 145</p>
+  </div>
+</div>
+
+<!-- DRIVER 11 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('sainz')">
+    <div class="driver-img">
+      <img src="images/driver11.jpg" alt="Carlos Sainz">
+    </div>
+    <h3>Carlos Sainz</h3>
+    <p>Ferrari</p>
+  </div>
+  <div class="driver-bio" id="sainz">
+    <p><img src="flags/spain.png" class="flag"> Spain</p>
+    <p><strong>DOB:</strong> 1 September 1994</p>
+    <p><strong>Total Races:</strong> 190</p>
+  </div>
+</div>
+
+<!-- DRIVER 12 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('tsunoda')">
+    <div class="driver-img">
+      <img src="images/driver12.jpg" alt="Yuki Tsunoda">
+    </div>
+    <h3>Yuki Tsunoda</h3>
+    <p>Red Bull</p>
+  </div>
+  <div class="driver-bio" id="tsunoda">
+    <p><img src="flags/japan.png" class="flag"> Japan</p>
+    <p><strong>DOB:</strong> 11 May 2000</p>
+    <p><strong>Total Races:</strong> 90</p>
+  </div>
+</div>
+
+<!-- DRIVER 13 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('antonelli2')">
+    <div class="driver-img">
+      <img src="images/driver13.jpg" alt="Andrea Kimi Antonelli">
+    </div>
+    <h3>Andrea Kimi Antonelli</h3>
+    <p>Mercedes</p>
+  </div>
+  <div class="driver-bio" id="antonelli2">
+    <p><img src="flags/italy.png" class="flag"> Italy</p>
+    <p><strong>DOB:</strong> 25 August 2006</p>
+    <p><strong>Total Races:</strong> 0</p>
+  </div>
+</div>
+
+<!-- DRIVER 14 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('albon')">
+    <div class="driver-img">
+      <img src="images/driver14.jpg" alt="Alex Albon">
+    </div>
+    <h3>Alex Albon</h3>
+    <p>Red Bull</p>
+  </div>
+  <div class="driver-bio" id="albon">
+    <p><img src="flags/thailand.png" class="flag"> Thailand</p>
+    <p><strong>DOB:</strong> 23 March 1996</p>
+    <p><strong>Total Races:</strong> 105</p>
+  </div>
+</div>
+
+<!-- DRIVER 15 -->
+<div class="driver-wrapper">
+  <div class="driver-card" onclick="toggleBio('bortoleto')">
+    <div class="driver-img">
+      <img src="images/driver15.jpg" alt="Gabriel Bortoleto">
+    </div>
+    <h3>Gabriel Bortoleto</h3>
+    <p>Audi</p>
+  </div>
+  <div class="driver-bio" id="bortoleto">
+    <p><img src="flags/brazil.png" class="flag"> Brazil</p>
+    <p><strong>DOB:</strong> 14 October 2004</p>
+    <p><strong>Total Races:</strong> 0</p>
+  </div>
+</div>
+
+
+</div>
+
+<!-- HERO -->
+<section class="hero">
+ <div class="hero-content">
+  <h2>Formula 1 World Championship</h2>
+  <p>Speed. Strategy. Precision.</p>
+  <a href="#drivers" class="hero-btn">Explore Drivers</a>
+</div>
+
+</section>
+<section 
+ 
+class="ml-section">
+  <h2>AI Race Prediction Engine</h2>
+  <p class="ml-subtitle">
+    Powered by Machine Learning & Historical F1 Data
+  </p>
+
+  <div class="ml-card">
+
+    <div class="ml-inputs">
+      <div class="ml-field">
+        <label>Driver</label>
+        <select id="driverSelect">
+          
+<option value="1" data-points="575">Max Verstappen</option>
+
+<option value="2" data-points="374">Lando Norris</option>
+
+<option value="3" data-points="356">Charles Leclerc</option>
+
+<option value="4" data-points="290">Oscar Piastri</option>
+
+<option value="5" data-points="223">Lewis Hamilton</option>
+
+<option value="6" data-points="206">George Russell</option>
+
+<option value="7" data-points="181">Carlos Sainz</option>
+
+<option value="8" data-points="98">Fernando Alonso</option>
+
+<option value="9" data-points="72">Yuki Tsunoda</option>
+
+<option value="10" data-points="65">Pierre Gasly</option>
+
+<option value="11" data-points="58">Nico Hulkenberg</option>
+
+<option value="12" data-points="48">Alex Albon</option>
+
+<option value="13" data-points="44">Esteban Ocon</option>
+
+<option value="14" data-points="35">Lance Stroll</option>
+
+<option value="15" data-points="25">Kevin Magnussen</option>
+
+        </select>
+      </div>
+
+      <div class="ml-field">
+        <label>Track</label>
+        <select id="trackSelect">
+          <option>Monaco</option>
+          <option>Monza</option>
+          <option>Spa</option>
+          <option>Silverstone</option>
+          <option>Australia</option>
+        </select>
+      </div>
+    </div>
+<button id="predictBtn" class="predict-btn" onclick="predictRace()">
+  🚀 Predict Race Outcome
+</button>
+ <div id="mlResult" class="ml-result"></div>
+
+  </div>
+</section>
+
+</section>
+<!-- FOOTER -->
+<footer>
+  <p>© 2025 Formula 1 Racing Hub | Techno India University, Tripura|
+    Designed by Rajdwip Biswas|</p>
+</footer>
+<h2>DISCLAIMER</h2>
+<p class="data-source">
+Data Source: Kaggle Formula 1 Dataset
+</p>
+<p class="disclaimer">
+Predictions are statistical estimates and not guaranteed outcomes.
+</p>
+
+
+<script>
+  const car = document.getElementById("f1Car");
+  const track = document.querySelector(".track");
+
+  window.addEventListener("scroll", () => {
+    const scrollY = window.scrollY;
+    const windowH = window.innerHeight;
+
+    // Begin movement when track enters view
+    const start = track.offsetTop - windowH / 2;
+    const end   = track.offsetTop + track.offsetHeight;
+
+    if (scrollY < start) {
+      car.style.transform = `translateX(0px)`;
+      return;
+    }
+
+    // Calculate scroll progress between start & end
+    let progress = (scrollY - start) / (end - start);
+    progress = Math.max(0, Math.min(1, progress)); // clamp 0–1
+
+    const maxX = window.innerWidth - car.offsetWidth;
+    const x = progress * maxX;
+
+    car.style.transform = `translateX(${x}px)`;
+  });
+</script>
+
+
+
+
+<script>
+  function toggleTrack(id) {
+    const bio = document.getElementById(id);
+    bio.style.display = bio.style.display === "block" ? "none" : "block";
+  }
+</script>
+
+
+
+<script>
+
+async function predictRace() {
+  const response = await fetch("http://127.0.0.1:5000/predict", {
+    method: "POST",
+    headers: {
+      "Content-Type": "application/json"
+    },
+    body: JSON.stringify({
+      driverId: 1,
+      raceId: 1050,
+      points: 25
+    })
+  });
+
+  const data = await response.json();
+
+  document.getElementById("result").innerHTML = `
+    <h3>Predicted Position: ${data.predicted_position}</h3>
+    <h3>Win Probability: ${data.win_probability}%</h3>
+  `;
+}
+</script>
+
+
+</body>
+</html>
